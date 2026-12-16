@@ -101,7 +101,7 @@ body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body
 .pkgs button b{display:block;font-size:20px;color:#14653f}.pkgs button span{font-size:13px;color:#6b5a3a}.pkgs button.on{border-color:#1b8f6a;background:#e3f6ec}
 .meth{display:flex;gap:6px;flex-wrap:wrap}.meth button{flex:1;min-width:90px;min-height:44px;border-radius:12px;background:#fff;border:3px solid #e6d8b8;font-weight:800}.meth button.on{border-color:#1b8f6a;background:#e3f6ec}
 .wgo{width:100%;min-height:50px;border-radius:14px;background:#1b8f6a;color:#fff;font-weight:800;font-size:18px;margin-top:12px}.wgo:disabled{opacity:.5}
-.whint{margin:4px 0 0;font-size:13px;color:#6b5a3a}.wmsg{min-height:22px;margin:10px 0 0;font-weight:800;text-align:center}
+.cvbal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;margin:6px 0}.whint{margin:4px 0 0;font-size:13px;color:#6b5a3a}.wmsg{min-height:22px;margin:10px 0 0;font-weight:800;text-align:center}
 .hrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e6d8b8;font-size:14px}.hrow b{font-size:15px}.hrow .st{font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px;background:#fff1c9;color:#7a5600;align-self:center}
 .setm{position:fixed;inset:0;z-index:45;background:#0007;display:none;align-items:center;justify-content:center;padding:16px}.setm.on{display:flex}
 .setc{background:var(--card);border-radius:20px;padding:16px;width:min(340px,100%);border:4px solid #ffc42e;box-shadow:0 10px 30px #0006}
@@ -235,11 +235,19 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
 <div class="wal" id="wal" role="dialog" aria-label="Wallet"><div class="walc">
   <header><h2>Wallet</h2><span class="chip ec"><span id="walEc">0</span>&nbsp;E-CASH</span><button class="x" id="closeWal" aria-label="Close">&times;</button></header>
   <p class="testnote">Test mode — payments are not connected yet. No real money moves.</p>
-  <nav class="wtabs"><button data-w="top" class="on">Top up</button><button data-w="out">Withdraw</button><button data-w="his">History</button></nav>
+  <nav class="wtabs"><button data-w="top" class="on">Top up</button><button data-w="cv">Convert</button><button data-w="out">Withdraw</button><button data-w="his">History</button></nav>
   <section class="wpane on" data-w="top">
     <div class="pkgs" id="pkgs"></div>
     <h3>Pay with</h3><div class="meth" id="methTop"></div>
     <button class="wgo" id="topGo">Top up</button>
+  </section>
+  <section class="wpane" data-w="cv">
+    <p class="cvbal"><span class="chip cc"><span id="cvCoins">0</span>&nbsp;coins</span> → <span class="chip ec"><span id="cvEc">0</span>&nbsp;E-CASH</span></p>
+    <p class="whint">Rate: 10 coins = 1 E-CASH. Earn coins by selling milk, piglets and other goods at the Market and by filling orders.</p>
+    <label for="cvAmt">Coins to convert</label><input id="cvAmt" type="number" inputmode="numeric" min="10" step="10" placeholder="e.g. 1000">
+    <div class="meth" id="cvQuick"><button data-q="1000">1,000</button><button data-q="5000">5,000</button><button data-q="10000">10,000</button><button data-q="all">All</button></div>
+    <p class="whint" id="cvOut">You get 0 E-CASH</p>
+    <button class="wgo" id="cvGo">Convert to E-CASH</button>
   </section>
   <section class="wpane" data-w="out">
     <label for="wAmt">Amount (E-CASH)</label><input id="wAmt" type="number" inputmode="numeric" min="0" placeholder="Minimum 500">
@@ -339,13 +347,18 @@ $('snd').onclick=()=>{S.sound=!S.sound;setSnd();save();beep()};
 $('mus').onclick=()=>{S.music=!S.music;setSnd();save();startMusic()};
 const PKG=[[100,100],[500,500],[1000,1000],[5000,5000],[20000,20000]],METH=['GCash','Maya','Bank'],WMIN=500;let wPkg=500,wMT='GCash',wMO='GCash';
 if(!S.txs)S.txs=[];
-function renderWal(){$('walEc').textContent=fm(S.ecash);
+function renderWal(){$('walEc').textContent=fm(S.ecash);$('cvCoins').textContent=fm(S.coins);$('cvEc').textContent=fm(S.ecash);
   $('pkgs').innerHTML=PKG.map(([e,p])=>`<button data-e="${e}" class="${e===wPkg?'on':''}"><b>${fm(e)}</b><span>E-CASH · ₱${fm(p)}</span></button>`).join('');
   $('methTop').innerHTML=METH.map(m=>`<button data-m="${m}" class="${m===wMT?'on':''}">${m}</button>`).join('');
   $('methOut').innerHTML=METH.map(m=>`<button data-m="${m}" class="${m===wMO?'on':''}">${m}</button>`).join('');
   $('topGo').textContent='Top up '+fm(wPkg)+' E-CASH · ₱'+fm(wPkg);
   $('wHint').textContent='You have '+fm(S.ecash)+' E-CASH. Minimum withdrawal is '+fm(WMIN)+'.';
-  $('wHis').innerHTML=(S.txs||[]).length?S.txs.slice().reverse().map(t=>`<div class="hrow"><div><b>${t.type==='top'?'Top up':'Withdraw'} ${fm(t.amt)} E-CASH</b><br>${t.m} · ${new Date(t.at).toLocaleString()}</div><span class="st">${t.st}</span></div>`).join(''):'<p>No transactions yet.</p>'}
+  $('wHis').innerHTML=(S.txs||[]).length?S.txs.slice().reverse().map(t=>`<div class="hrow"><div><b>${t.type==='top'?'Top up':t.type==='cv'?'Convert':'Withdraw'} ${fm(t.amt)} E-CASH</b><br>${t.m} · ${new Date(t.at).toLocaleString()}</div><span class="st">${t.st}</span></div>`).join(''):'<p>No transactions yet.</p>'}
+const cvCalc=()=>{const c=Math.floor((+$('cvAmt').value||0)/10)*10;$('cvOut').textContent='You get '+fm(c/10)+' E-CASH'+(c>S.coins?' — not enough coins':'');$('cvGo').disabled=c<10||c>S.coins;return c};
+$('cvAmt').addEventListener('input',cvCalc);
+$('cvQuick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('cvAmt').value=b.dataset.q==='all'?Math.floor(S.coins/10)*10:b.dataset.q;cvCalc()};
+$('cvGo').onclick=()=>{const c=cvCalc();if(c<10||c>S.coins)return;S.coins-=c;S.ecash+=c/10;(S.txs=S.txs||[]).push({type:'cv',amt:c/10,m:fm(c)+' coins',at:Date.now(),st:'done'});save();hud();$('cvAmt').value='';renderWal();cvCalc();
+  $('wMsg').textContent='Converted '+fm(c)+' coins into '+fm(c/10)+' E-CASH.';jingle()};
 const openWal=()=>{$('wMsg').textContent='';renderWal();$('wal').classList.add('on');beep(560,.05)};
 $('walletBtn').onclick=openWal;$('closeWal').onclick=()=>$('wal').classList.remove('on');$('wal').addEventListener('click',e=>{if(e.target.id==='wal')$('wal').classList.remove('on')});
 document.querySelector('.wtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.wtabs button').forEach(x=>x.classList.toggle('on',x===b));
