@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bovine Farm</title>
-<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen with email and Google accounts that save the farm to the cloud. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds an Animal Card Guess mini-game where you bet coins on which animal is on a face-down card. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
+<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen where each farmer name and password keeps its own farm on the device. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds an Animal Card Guess mini-game where you bet coins on which animal is on a face-down card. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -957,49 +957,35 @@ setTimeout(()=>toast(L('Gamita ang joystick sa wala aron modagan. Duol sa uma o 
 setInterval(()=>{hud(false);save()},1000);
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),err=(m,ok)=>{$('lgErr').textContent=m;$('lgErr').classList.toggle('lg-ok',!!ok)};
 let started=false,mode='in';
-function begin(){if(started)return;started=true;$('login').classList.add('hide');window.startGame()}
-const offline=()=>{$('lgOffline').hidden=false};
-$('lgOffline').onclick=()=>{window.BF_UID='';begin()};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const accts=()=>{try{return JSON.parse(ls.get('bf-accounts'))||{}}catch(e){return{}}};
+async function hash(pw,salt){const b=new TextEncoder().encode(salt+':'+pw);
+  if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',b);return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=5381;for(const c of b)h=((h<<5)+h+c)|0;return 'x'+(h>>>0).toString(16)}
+function begin(id,name){if(started)return;started=true;window.BF_UID=id;window.BF_NAME=name;$('login').classList.add('hide');$('logout').hidden=false;window.startGame()}
+['lgEmail','lgGoogle','lgForgot','lgOffline'].forEach(k=>{const e=$(k);if(e)e.hidden=true});
+document.querySelector('label[for="lgEmail"]').hidden=true;document.querySelector('.lg-or').hidden=true;
+$('lgNameRow').hidden=false;$('lgPass').placeholder='At least 4 characters';
+const note=document.createElement('p');note.style.cssText='margin:10px 0 0;font-size:13px;color:#6b5a3a';note.textContent='Test mode: accounts are saved on this phone only.';$('lgForm').appendChild(note);
 document.querySelector('.lg-tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
-  document.querySelectorAll('.lg-tabs button').forEach(x=>x.classList.toggle('on',x===b));$('lgNameRow').hidden=mode!=='up';
-  $('lgGo').textContent=mode==='up'?'Create account':'Sign in';$('lgPass').autocomplete=mode==='up'?'new-password':'current-password';$('lgForgot').hidden=mode==='up';err('')};
-const cfg=window.FIREBASE_CONFIG;
-if(!window.firebase||!cfg||!cfg.apiKey||/PASTE/.test(cfg.apiKey)){err('Online accounts are not set up yet.');offline();
-  ['lgGo','lgGoogle','lgForgot'].forEach(i=>$(i).disabled=true)}
-else{
-  firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore();
-  const MSG={'auth/invalid-email':'That email address looks wrong.','auth/user-not-found':'No account with that email. Tap Create account.','auth/wrong-password':'Wrong password. Try again.',
-    'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'That email already has an account. Tap Sign in.','auth/weak-password':'Use at least 6 characters for your password.',
-    'auth/too-many-requests':'Too many tries. Wait a moment and try again.','auth/network-request-failed':'No internet connection.','auth/popup-closed-by-user':'Google sign-in was closed.'};
-  const fail=e=>{err(MSG[e.code]||e.message||'Something went wrong.');$('lgGo').disabled=false};
-  $('lgForm').onsubmit=async e=>{e.preventDefault();const em=$('lgEmail').value.trim(),pw=$('lgPass').value;
-    if(!em||!pw)return err('Enter your email and password.');$('lgGo').disabled=true;err(mode==='up'?'Creating your farm…':'Signing in…',1);
-    try{if(mode==='up'){const nm=$('lgName').value.trim();if(!nm){$('lgGo').disabled=false;return err('Enter a farmer name.')}
-        const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:nm})}
-      else await auth.signInWithEmailAndPassword(em,pw)}catch(x){fail(x)}};
-  $('lgGoogle').onclick=async()=>{const pr=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(pr)}catch(x){if(x.code==='auth/popup-blocked'||x.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(pr);else fail(x)}};
-  $('lgForgot').onclick=async()=>{const em=$('lgEmail').value.trim();if(!em)return err('Type your email first, then tap Forgot password.');
-    try{await auth.sendPasswordResetEmail(em);err('Password reset email sent. Check your inbox.',1)}catch(x){fail(x)}};
-  let tm=null,pend=null,uid=null;
-  const flush=()=>{if(!pend||!uid)return;const j=pend;pend=null;clearTimeout(tm);tm=null;
-    db.collection('farms').doc(uid).set({save:j,name:(auth.currentUser&&auth.currentUser.displayName)||'',updated:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{pend=pend||j})};
-  window.cloudSave=j=>{pend=j;if(!tm)tm=setTimeout(flush,8000)};
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
-  $('logout').onclick=async()=>{flush();await new Promise(r=>setTimeout(r,600));await auth.signOut();location.reload()};
-  auth.onAuthStateChanged(async u=>{if(!u||started)return;uid=u.uid;err('Loading your farm…',1);const key='bovine-farm-v2:'+u.uid;
-    try{const d=await db.collection('farms').doc(u.uid).get();
-      if(d.exists&&d.data().save)localStorage.setItem(key,d.data().save);
-      else{const g=localStorage.getItem(key)||localStorage.getItem('bovine-farm-v2');if(g){localStorage.setItem(key,g);pend=g;flush()}}}catch(x){}
-    window.BF_UID=u.uid;$('logout').hidden=false;begin()});
-}
+  document.querySelectorAll('.lg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $('lgGo').textContent=mode==='up'?'Create account':'Sign in';$('lgPass').autocomplete=mode==='up'?'new-password':'current-password';err('')};
+$('lgForm').onsubmit=async e=>{e.preventDefault();const nm=$('lgName').value.trim(),pw=$('lgPass').value,key=nm.toLowerCase();
+  if(!nm||!pw)return err('Enter your farmer name and password.');
+  const A=accts();
+  if(mode==='up'){if(nm.length<2)return err('Farmer name needs at least 2 letters.');if(pw.length<4)return err('Use at least 4 characters for your password.');
+    if(A[key])return err('That farmer name is taken on this phone. Tap Sign in.');
+    const salt=Math.random().toString(36).slice(2);A[key]={name:nm,salt,hash:await hash(pw,salt),made:Date.now()};
+    const first=Object.keys(A).length===1,guest=ls.get('bovine-farm-v2');if(first&&guest)ls.set('bovine-farm-v2:local:'+key,guest);
+    ls.set('bf-accounts',JSON.stringify(A));ls.set('bf-session',key);begin('local:'+key,nm)}
+  else{const a=A[key];if(!a)return err('No farmer with that name on this phone. Tap Create account.');
+    if(await hash(pw,a.salt)!==a.hash)return err('Wrong password. Try again.');ls.set('bf-session',key);begin('local:'+key,a.name)}};
+$('logout').onclick=()=>{ls.del('bf-session');setTimeout(()=>location.reload(),300)};
+const ses=ls.get('bf-session'),A0=accts();if(ses&&A0[ses])begin('local:'+ses,A0[ses].name);else if(Object.keys(A0).length===0){document.querySelector('.lg-tabs [data-m="up"]').click()}
 }
 </script>
 </body>
