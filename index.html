@@ -87,7 +87,7 @@ h1{margin:0 6px 0 0;font-size:clamp(22px,4vw,34px);line-height:1;font-weight:800
 .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .right .row{display:flex;gap:6px}
 .xp{width:150px;height:7px;background:#0003;border-radius:4px;overflow:hidden}.xp b{display:block;height:100%;background:var(--gold);transition:width .3s}
-body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body.compact #lvl{display:none}body.compact .nav{transform:translateX(-50%) scale(.85);transform-origin:bottom}body.compact .joy{width:112px;height:112px}
+body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body.compact #lvl{display:none}body.compact .nav{transform:scale(.9);transform-origin:top left}body.compact .joy{width:112px;height:112px}
 .ico{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.ico svg{width:24px;height:24px}.ico.off{opacity:.55}
 .mini{min-height:36px;background:#fff8eaee;border-radius:12px;padding:0 10px;font-weight:700;font-size:14px;box-shadow:0 2px 0 #0002}
 </style>
@@ -112,14 +112,14 @@ body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body
 .act.sm{min-width:78px;min-height:78px;font-size:14px;background:#6b4423}
 .act:disabled{background:#8a7a68;opacity:.85}
 .act:active{transform:scale(.94)}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;background:#f4dfb8ee;padding:6px;border-radius:16px;box-shadow:0 3px 0 #0003;z-index:5}
-.nav button{min-width:48px;min-height:46px;border-radius:12px;background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.nav{position:fixed;left:max(10px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 52px);display:flex;flex-direction:column;gap:6px;background:#f4dfb8ee;padding:5px;border-radius:14px;box-shadow:0 3px 0 #0003;z-index:5}
+.nav button{min-height:42px;border-radius:10px;background:var(--card);font-weight:800;font-size:13px;padding:0 10px}
 .nav .mk{background:var(--barn);color:#fff;font-size:16px;padding:0 14px}
 .nav .rot{font-size:20px}
 .editbar{position:fixed;left:50%;top:auto;top:calc(max(8px,env(safe-area-inset-top)) + 56px);bottom:auto;transform:translateX(-50%);background:#2b1a0ef0;color:#fff;border-radius:16px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;z-index:6;font-weight:700;font-size:14px;max-width:92vw}
 .editbar button{min-height:44px;border-radius:12px;background:#3f9a2e;color:#fff;font-weight:800;padding:0 16px;flex:none}
 body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
-@media (max-width:620px){.nav{bottom:auto;top:110px}}
+
 </style>
 <div class="joy" id="joy" aria-label="Joystick"><div class="knob" id="knob"></div></div>
 <div class="acts" id="acts"></div>
@@ -724,9 +724,9 @@ function autoNext(){const fx=farmer.position.x,fz=farmer.position.z;let bi=-1,bd
   S.plots.forEach((p,i)=>{if(!needs(p)||(p.s===1&&S.coins<PLANT_COST))return;const [x,z]=plotPos(i),d=Math.hypot(x-fx,z-fz);if(d<bd){bd=d;bi=i}});return bi}
 let near=null,actSig='',work=0,pending=null,curActs=[];
 function actsFor(nr){
-  if(editing){if(drag)return[{l:'Put down',sub:drag.ok?'here':'blocked',run:'drop',ic:'build'},{l:'Cancel',run:'cancel',sm:1}];
+  if(editing){if(drag)return[{l:'Put down',sub:drag.ok?'here':'blocked',run:'drop',ic:'build',sm:1},{l:'Cancel',run:'cancel',sm:1}];
     if(!nr)return[{l:'Walk to a field, pen or building',dis:1}];
-    return[{l:'Pick up',sub:nr.ty==='plot'?'field set':nr.ty==='pen'?'pen + animals':BNAME[nr.key],run:'pick',ic:'build'}]}
+    return[{l:'Pick up',sub:nr.ty==='plot'?'field set':nr.ty==='pen'?'pen + animals':BNAME[nr.key],run:'pick',ic:'build',sm:1}]}
   if(walkTo)return[{l:'Stop',sub:'going to Market',run:'stopWalk'}];
   if(autoOn)return[{l:L('Hunong','Stop'),sub:autoMode==='harvest'?'harvesting':'auto farming',run:'stop'}];
   if(!nr)return[{l:L('Duol sa uma o kural','Go near a field or pen'),dis:1}];
