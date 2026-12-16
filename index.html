@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bovine Farm</title>
-<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen where each farmer name and password keeps its own farm on the device. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds a Memory Match game of animal card pairs with coin prizes, plus an Animal Card Guess game. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
+<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen where each farmer name and password keeps its own farm on the device. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds a Memory Match game of animal card pairs with coin prizes, plus an Animal Card Guess game. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought and lives 29 days; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3f8a2e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -696,6 +696,11 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const ecCap=p=>p.k&&p.n?.05*KINDS[p.k].cost*Math.max(0,p.n-(p.free||0)):0;
 function penEc(p){const t=now(),td=today();if(p.day!==td){p.day=td;p.got=0}const cap=ecCap(p);
   if(cap&&p.lt)p.acc=Math.max(0,Math.min(cap-(p.got||0),(p.acc||0)+(t-p.lt)*cap/864e5));p.lt=t;return Math.floor(p.acc||0)}
+const LIFE=29*864e5;
+function ensureBorn(p){if(!Array.isArray(p.born))p.born=[];while(p.born.length<p.n)p.born.push(now());if(p.born.length>p.n)p.born.length=p.n}
+const daysLeft=p=>p.born&&p.born.length?Math.max(0,Math.ceil((Math.min(...p.born)+LIFE-now())/864e5)):29;
+function ageOut(p){ensureBorn(p);const dead=p.born.filter(b=>now()-b>=LIFE).length;if(!dead)return 0;penEc(p);p.born=p.born.filter(b=>now()-b<LIFE);p.n-=dead;
+  if(!p.n){p.k=null;p.st='hungry';p.dung=0;p.acc=0}return dead}
 function penTick(p){if(p.st==='eating'&&now()-p.t>=KINDS[p.k].time*1000)p.st='ready';return p.st==='eating'?Math.min((now()-p.t)/1000/KINDS[p.k].time,1):0}
 let siteG=null,siteSig='';
 function buildSite(){const g=new THREE.Group(),sz=S.kit,sd=sz==null?6:SZ[sz].side,h=sd/2,st=S.bstep;const b=new THREE.Group();
@@ -707,7 +712,7 @@ function buildSite(){const g=new THREE.Group(),sz=S.kit,sd=sz==null?6:SZ[sz].sid
   drawLabel(l,sz==null?L('Luna sa kural — palit kit sa Merkado','Pen spot — buy a pen kit at the Market'):[L('Tukod og '+szn(sz)+' nga kural ('+SZ[sz].cap+')','Build a '+szn(sz)+' pen ('+SZ[sz].cap+') here'),L('Poste 1/3 → riles','Posts 1/3 → rails'),L('Riles 2/3 → human-a','Rails 2/3 → finish')][st],'#3b6ea5e6');
   g.add(l);return g}
 function syncPens(){
-  S.pn.forEach((p,i)=>{penTick(p);const ecn=penEc(p);const sig=p.sz+'|'+p.k+'|'+p.n+'|'+(p.st==='eating');let o=penObjs[i];
+  S.pn.forEach((p,i)=>{if(p.k){const k0=p.k,d=ageOut(p);if(d){toast(d+' '+PREM[k0]+(d>1?'s':'')+' reached the end of their 29-day life.');save()}}penTick(p);const ecn=penEc(p);const sig=p.sz+'|'+p.k+'|'+p.n+'|'+(p.st==='eating');let o=penObjs[i];
     if(!o||o.sig!==sig){const pw=o&&o.k===p.k?o.w:null,pa=o&&o.an;if(o)world.remove(o.g);o=buildPen(p,i);o.sig=sig;o.k=p.k;penObjs[i]=o;world.add(o.g);
       if(pw)o.w.forEach((w,j)=>{if(pw[j]){Object.assign(w,pw[j],{wait:Math.random()*.5});o.an[j].rotation.y=pa[j].rotation.y;o.an[j].position.set(w.x,.08,w.z)}})}
     if(!(drag&&drag.ty==='pen'&&drag.i===i)){const [x,z]=penPos(i);o.g.position.set(x,0,z)}
@@ -719,7 +724,7 @@ function syncPens(){
       else if(p.st==='hungry'){txt=head+L('Gutom','Hungry');bg='#3f9a2ee6'}
       else if(p.st==='eating'){txt=head+L('Nagkaon ','Eating ')+Math.ceil(k.time*(1-penTick(p)))+'s';bg='#2b1a0ecc'}
       else{txt=head+L('Andam!','Ready!');bg='#c8322be6'}
-      if(ecn>=1)txt+=' · E+'+fm(ecn)}
+      txt+=' · '+daysLeft(p)+'d';if(ecn>=1)txt+=' · E+'+fm(ecn)}
     if(txt!==o.txt){o.txt=txt;drawLabel(o.label,txt,bg)}});
   while(penObjs.length>S.pn.length)world.remove(penObjs.pop().g);
   const sp=siteNow=S.pn.length<maxPens()?sitePos():null,sig=sp?S.pn.length+'|'+S.kit+'|'+S.bstep+'|'+S.lang+'|'+sp:'';
@@ -906,8 +911,9 @@ const img=k=>thumbs[k]?`<img src="${thumbs[k]}" alt="">`:'';
 
 // ---------- market ----------
 function space(k){let s=0;S.pn.forEach(p=>{if(p.k===k||!p.n)s+=SZ[p.sz].cap-(p.k===k?p.n:0)});return s}
-function addAnimals(k,c){let left=c;for(const p of S.pn)if(p.k===k&&p.n<SZ[p.sz].cap&&left){const a=Math.min(left,SZ[p.sz].cap-p.n);p.n+=a;left-=a}
-  for(const p of S.pn)if(!p.n&&left){p.k=k;p.st='hungry';p.dung=0;const a=Math.min(left,SZ[p.sz].cap);p.n=a;left-=a}return c-left}
+function addAnimals(k,c){let left=c;
+  for(const p of S.pn)if(p.k===k&&p.n<SZ[p.sz].cap&&left){ensureBorn(p);const a=Math.min(left,SZ[p.sz].cap-p.n);p.n+=a;for(let q=0;q<a;q++)p.born.push(now());left-=a}
+  for(const p of S.pn)if(!p.n&&left){p.k=k;p.st='hungry';p.dung=0;p.acc=0;const a=Math.min(left,SZ[p.sz].cap);p.n=a;p.born=Array(a).fill(now());left-=a}return c-left}
 function buyLand(){const c=haCost();if(S.ha>=MAXHA)return toast(L('Max na ang yuta.','Your land is maxed out.'));if(S.coins<c)return toast(L('Kulang ang sinsilyo. Kinahanglan '+c+'.','Not enough coins. You need '+c+'.'));
   S.coins-=c;S.ha++;while(S.plots.length<maxPlots())S.plots.push({s:0});fixPos();buildLand();save();hud();jingle();toast(L('Nakapalit ka og 1 ektarya! '+S.ha+' ektarya na ang farm.','You bought 1 hectare! Your farm is now '+S.ha+' hectares.'))}
 function renderMarket(){
@@ -920,7 +926,7 @@ function renderMarket(){
     const why=lock?'Unlocks at Level '+k.lvl:!sp?'No room — build a pen':'';
     return `<div class="acard${lock?' lock':''}">${img(id)}<h4>★ ${PREM[id]}</h4>
       <div class="pr"><div><small>Price</small><b>${fm(k.cost)}</b> E-CASH</div><div class="inc"><small>Income</small><b>+${fm(k.cost/20)}</b> /day</div></div>
-      <p class="meta">Eats ${k.feed} napier · makes ${pr(id)} (${k.price} coins) every ${k.time}s · room: ${sp}</p>
+      <p class="meta">Lives 29 days · earns up to ${fm(k.cost/20*29)} E-CASH in its life · eats ${k.feed} napier · ${pr(id)} ${k.price} coins every ${k.time}s · room: ${sp}</p>
       <div class="btns">${why?`<button disabled>${why}</button>`:`<button data-buy="${id}" data-n="1" ${S.ecash<k.cost?'disabled':''}>Buy · ${fm(k.cost)} E-CASH</button>`}</div></div>`}).join('');
   const hc=haCost(),full=S.pn.length>=maxPens(),sets=Math.floor(S.plots.length/SET_N);
   const card=(t,ic,d,stats,btns,cls='')=>`<div class="acard fc ${cls}"><div class="fh"><span class="fi">${ic}</span><h4>${t}</h4></div><p class="meta">${d}</p>${stats?`<div class="pr">${stats}</div>`:''}<div class="btns">${btns}</div></div>`;
@@ -946,7 +952,7 @@ $('closeMk').onclick=()=>$('sheet').classList.remove('on');
 function renderWh(){const herd=S.pn.reduce((a,p)=>a+p.n,0),goods=Object.values(S.goods).reduce((a,b)=>a+b,0),cap=S.pn.reduce((a,p)=>a+SZ[p.sz].cap,0);
   const st=(v,l)=>`<div class="stat"><b>${fm(v)}</b><span>${l}</span></div>`,sets=Math.floor(S.plots.length/SET_N);
   const kinds=Object.keys(KINDS).map(k=>{const ps=S.pn.filter(p=>p.k===k&&p.n),n=ps.reduce((a,p)=>a+p.n,0);if(!n)return'';const fr=ps.reduce((a,p)=>a+Math.min(p.free||0,p.n),0),pd=n-fr;
-    return (pd?`<div class="row2">${img(k)}<div><h4 style="margin:0;color:#b8860b">★ ${PREM[k]}</h4><span style="font-size:13px">${ps.length} pen${ps.length>1?'s':''} · ${fm(Math.round(KINDS[k].cost*pd/20))} E-CASH/day</span></div><b>${pd}</b></div>`:'')+
+    return (pd?`<div class="row2">${img(k)}<div><h4 style="margin:0;color:#b8860b">★ ${PREM[k]}</h4><span style="font-size:13px">${ps.length} pen${ps.length>1?'s':''} · ${fm(Math.round(KINDS[k].cost*pd/20))} E-CASH/day · next ends in ${Math.min(...ps.map(daysLeft))}d</span></div><b>${pd}</b></div>`:'')+
       (fr?`<div class="row2"><div style="width:64px;height:48px;border-radius:8px;background:#fbfbf7;border:2px solid #0002"></div><div><h4 style="margin:0">Free ${KINDS[k].en}</h4><span style="font-size:13px">starter animal · no E-CASH</span></div><b>${fr}</b></div>`:'')}).join('');
   const gd=Object.keys(KINDS).filter(k=>S.goods[k]).map(k=>`<div class="row2">${img(k)}<div><h4 style="margin:0">${KINDS[k].pe}</h4><span style="font-size:13px">sell at the Market · ${KINDS[k].price} each</span></div><b>${S.goods[k]}</b></div>`).join('');
   $('whBody').innerHTML=`<h3 class="sec">Supplies</h3><div class="stats">${st(S.napier,'napier')}${st(S.fert,'fertilizer')}</div>
