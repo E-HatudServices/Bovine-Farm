@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bovine Farm</title>
-<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen where each farmer name and password keeps its own farm on the device. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds an Animal Card Guess mini-game where you bet coins on which animal is on a face-down card. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
+<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen where each farmer name and password keeps its own farm on the device. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds a Memory Match game of animal card pairs with coin prizes, plus an Animal Card Guess game. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3f8a2e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -186,13 +186,32 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
 .pgbets{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}.pgbets button{flex:1;min-height:48px;border-radius:12px;background:#ffffff26;color:#fff;font-weight:800;font-size:16px;border:3px solid transparent}.pgbets button.on{border-color:#ffc42e;background:#ffc42e40}
 .pgflip{width:100%;min-height:56px;border-radius:14px;background:#ffc42e;color:#2b1a0e;font-weight:800;font-size:20px}.pgflip:disabled{opacity:.5}
 .pgmsg{text-align:center;font-size:22px;font-weight:800;min-height:30px;margin:10px 0 0}
+.pgtabs{display:flex;gap:6px;margin:8px 0}.pgtabs button{flex:1;min-height:42px;border-radius:12px;background:#ffffff26;color:#fff;font-weight:800}.pgtabs button.on{background:#ffc42e;color:#2b1a0e}
+.gpane{display:none}.gpane.on{display:block}
+.mmstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}.mmstats div{background:#ffffff1f;border-radius:12px;padding:4px 8px;text-align:center}.mmstats small{display:block;font-size:12px;opacity:.8}.mmstats b{font-size:20px}
+.mmgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:760px;margin:auto}
+@media (orientation:portrait){.mmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc{aspect-ratio:3/4;perspective:600px;position:relative;background:none;padding:0;border:0}
+.mc .face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .4s;display:grid;place-items:center;box-shadow:0 4px 10px #0005}
+.mc .back{background:repeating-linear-gradient(45deg,#2f8a5a 0 10px,#257a4d 10px 20px);border:4px solid #fff}.mc .back::after{content:"?";font-size:34px;font-weight:800;color:#ffc42e}
+.mc .front{background:#fff8ea;border:4px solid #ffc42e;transform:rotateY(180deg);padding:4px;color:#2b1a0e;font-size:12px;font-weight:800;text-align:center}.mc .front img{width:100%;border-radius:8px;background:#bfe6f7}
+.mc.up .back{transform:rotateY(180deg)}.mc.up .front{transform:rotateY(360deg)}.mc.done .front{border-color:#3fe07a;box-shadow:0 0 0 3px #3fe07a88}
 .wh,.wh header{background:#5b6472}.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.stat{background:var(--card);border-radius:14px;padding:8px 12px}.stat b{display:block;font-size:24px;line-height:1.1}.stat span{font-size:13px;opacity:.8}
 .row2{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 10px;margin-bottom:8px}.row2 img{width:64px;height:48px;border-radius:8px;background:#bfe6f7}.row2 div{flex:1}.row2 b{font-size:20px}
 .reset{background:none;color:#fff;text-decoration:underline;margin-top:20px;min-height:44px}
 </style>
 <div class="pg" id="pg" role="dialog" aria-label="Animal Card Guess">
   <div class="pgin">
-    <header><h2>Animal Card Guess</h2><span class="chip cc"><span id="pgCoins">0</span>&nbsp;coins</span><button class="x" id="closePg" aria-label="Close">&times;</button></header>
+    <header><h2>Playground</h2><span class="chip cc"><span id="pgCoins">0</span>&nbsp;coins</span><button class="x" id="closePg" aria-label="Close">&times;</button></header>
+    <nav class="pgtabs"><button data-g="mm" class="on">Memory Match</button><button data-g="gu">Card Guess</button></nav>
+    <section class="gpane on" data-g="mm">
+      <p class="pgl">Flip two cards at a time and find all 6 animal pairs. Finish fast for a bigger prize.</p>
+      <div class="mmstats"><div><small>Time</small><b id="mmT">0s</b></div><div><small>Moves</small><b id="mmM">0</b></div><div><small>Best</small><b id="mmB">—</b></div><div><small>Prizes left today</small><b id="mmL">5</b></div></div>
+      <div class="mmgrid" id="mmGrid"></div>
+      <button class="pgflip" id="mmNew">New game</button>
+      <p class="pgmsg" id="mmMsg"></p>
+    </section>
+    <section class="gpane" data-g="gu">
     <p class="pgl">Pick the animal you think is on the card, choose your bet, then flip. Guess right and win 5× your bet.</p>
     <div class="pgrow">
       <div class="pgpick" id="pgPick"></div>
@@ -201,6 +220,7 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
     <div class="pgbets" id="pgBets"></div>
     <button class="pgflip" id="pgFlip">Flip the card</button>
     <p class="pgmsg" id="pgMsg"></p>
+    </section>
   </div>
 </div>
 <aside class="sheet wh" id="wh" aria-label="Warehouse">
@@ -938,8 +958,30 @@ function renderPg(){$('pgCoins').textContent=fm(S.coins);
   $('pgPick').innerHTML=Object.keys(KINDS).map(k=>`<button data-k="${k}" class="${k===pgSel?'on':''}">${img(k)}${KINDS[k].en}</button>`).join('');
   $('pgBets').innerHTML=PGB.map(b=>`<button data-b="${b}" class="${b===pgBet?'on':''}" ${S.coins<b?'disabled':''}>Bet ${fm(b)}</button>`).join('');
   $('pgFlip').disabled=pgBusy||S.coins<pgBet}
-const openPg=()=>{$('pgCard').classList.remove('flip');$('pgMsg').textContent='';renderPg();$('pg').classList.add('on');beep(600)};
-$('closePg').onclick=()=>$('pg').classList.remove('on');
+let mmCards=[],mmOpen=[],mmMoves=0,mmStart=0,mmTimer=null,mmLock=false,mmDone=0;
+const mmToday=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const mmLeft=()=>{if(S.mmDay!==mmToday()){S.mmDay=mmToday();S.mmCount=0}return Math.max(0,5-(S.mmCount||0))};
+function mmStats(){$('mmT').textContent=(mmStart?Math.floor((Date.now()-mmStart)/1000):0)+'s';$('mmM').textContent=mmMoves;$('mmB').textContent=S.mmBest?S.mmBest+'s':'—';$('mmL').textContent=mmLeft()}
+function mmNew(){const ks=Object.keys(KINDS);mmCards=[...ks,...ks].map(k=>({k,up:false,done:false}));for(let i=mmCards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[mmCards[i],mmCards[j]]=[mmCards[j],mmCards[i]]}
+  mmOpen=[];mmMoves=0;mmStart=0;mmDone=0;mmLock=false;clearInterval(mmTimer);mmTimer=null;$('mmMsg').textContent='';
+  $('mmGrid').innerHTML=mmCards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Card ${i+1}"><span class="face back"></span><span class="face front">${img(c.k)}${KINDS[c.k].en}</span></button>`).join('');mmStats()}
+$('mmNew').onclick=()=>{mmNew();beep(600)};
+$('mmGrid').onclick=e=>{const b=e.target.closest('.mc');if(!b||mmLock)return;const i=+b.dataset.i,c=mmCards[i];if(c.up||c.done)return;
+  if(!mmStart){mmStart=Date.now();mmTimer=setInterval(mmStats,500)}
+  c.up=true;b.classList.add('up');beep(700,.05);mmOpen.push(i);
+  if(mmOpen.length===2){mmMoves++;const [a,d]=mmOpen,A=mmCards[a],D=mmCards[d];mmOpen=[];
+    if(A.k===D.k){A.done=D.done=true;mmDone+=2;setTimeout(()=>{$('mmGrid').querySelectorAll('.mc').forEach((el,ix)=>{if(mmCards[ix].done)el.classList.add('done')});animalSound(A.k,.3)},250);
+      if(mmDone===mmCards.length)mmWin()}
+    else{mmLock=true;setTimeout(()=>{A.up=D.up=false;const els=$('mmGrid').querySelectorAll('.mc');els[a].classList.remove('up');els[d].classList.remove('up');mmLock=false},750)}}
+  mmStats()};
+function mmWin(){clearInterval(mmTimer);mmTimer=null;const t=Math.max(1,Math.round((Date.now()-mmStart)/1000));const best=!S.mmBest||t<S.mmBest;if(best)S.mmBest=t;
+  let msg='All pairs found in '+t+'s with '+mmMoves+' moves!'+(best?' New best!':'');
+  if(mmLeft()>0){const prize=100+(t<=30?100:t<=45?50:0)+(mmMoves<=10?50:0);S.mmCount=(S.mmCount||0)+1;S.coins+=prize;gainXp(3);msg+=' +'+prize+' coins';jingle()}else{msg+=' (No prizes left today — practice mode)';beep(600)}
+  $('mmMsg').textContent=msg;save();hud();mmStats();$('pgCoins').textContent=fm(S.coins)}
+document.querySelector('.pgtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.pgtabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.g===b.dataset.g));beep(520,.05)};
+const openPg=()=>{if(!mmCards.length)mmNew();$('pgCard').classList.remove('flip');$('pgMsg').textContent='';renderPg();$('pg').classList.add('on');beep(600)};
+$('closePg').onclick=()=>{$('pg').classList.remove('on');clearInterval(mmTimer);mmTimer=null};
 $('pgPick').onclick=e=>{const b=e.target.closest('button');if(!b||pgBusy)return;pgSel=b.dataset.k;beep(500,.05);renderPg()};
 $('pgBets').onclick=e=>{const b=e.target.closest('button');if(!b||pgBusy)return;pgBet=+b.dataset.b;beep(500,.05);renderPg()};
 $('pgFlip').onclick=()=>{if(pgBusy||S.coins<pgBet)return;pgBusy=true;S.coins-=pgBet;$('pgMsg').textContent='';const c=$('pgCard');c.classList.remove('flip');
