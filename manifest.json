@@ -1,0 +1,16 @@
+{
+  "name": "Bovine Farm",
+  "short_name": "Bovine Farm",
+  "description": "Raise your herd, grow napier, and build your farm.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#3f8a2e",
+  "theme_color": "#3f8a2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
