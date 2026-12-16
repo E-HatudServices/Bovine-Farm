@@ -87,7 +87,7 @@ h1{margin:0 6px 0 0;font-size:clamp(22px,4vw,34px);line-height:1;font-weight:800
 .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .right .row{display:flex;gap:6px}
 .xp{width:150px;height:7px;background:#0003;border-radius:4px;overflow:hidden}.xp b{display:block;height:100%;background:var(--gold);transition:width .3s}
-body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body.compact #lvl{display:none}body.compact .nav{top:calc(max(8px,env(safe-area-inset-top)) + 58px)}body.compact .joy{width:92px;height:92px}
+body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body.compact #lvl{display:none}body.compact .joy{width:92px;height:92px}
 .ico{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.ico svg{width:24px;height:24px}.ico.off{opacity:.55}
 .mini{min-height:36px;background:#fff8eaee;border-radius:12px;padding:0 10px;font-weight:700;font-size:14px;box-shadow:0 2px 0 #0002}
 </style>
@@ -99,22 +99,21 @@ body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body
   <div class="right">
     <span class="chip" id="lvl">Level 1</span>
     <div class="xp"><b id="xp" style="width:0"></b></div>
-    <div class="row"><button class="mini" id="logout" hidden>Log out</button><button class="mini ico" id="mus" aria-label="Music"></button><button class="mini ico" id="snd" aria-label="Sound effects"></button><button class="mini ico" id="fs" aria-label="Full screen"></button></div>
+    <div class="row nav"><button class="mini" id="view">3rd</button><button class="mini" id="edit" data-en="Move">Move</button><button class="mini" id="logout" hidden>Log out</button><button class="mini ico" id="mus" aria-label="Music"></button><button class="mini ico" id="snd" aria-label="Sound effects"></button><button class="mini ico" id="fs" aria-label="Full screen"></button></div>
   </div>
 </div>
 
 <style>
 .joy{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:100px;height:100px;border-radius:50%;background:#fff8ea40;border:3px solid #fff8eaaa;z-index:5;touch-action:none;box-shadow:0 4px 0 #0002}
 .knob{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:var(--barn);border:4px solid #fff;box-shadow:0 3px 0 #0003;pointer-events:none}
-.acts{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;z-index:5}
-.act{min-width:112px;min-height:112px;border-radius:50%;background:var(--barn);color:#fff;font-weight:800;font-size:18px;line-height:1.05;border:5px solid #fff;box-shadow:0 5px 0 #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
-.act svg{width:34px;height:34px;margin-bottom:2px}
-.act.sm{min-width:78px;min-height:78px;font-size:14px;background:#6b4423}
+.acts{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:flex-end;gap:8px;z-index:5}
+.act{min-width:96px;min-height:96px;border-radius:50%;background:var(--barn);color:#fff;font-weight:800;font-size:16px;line-height:1.05;border:5px solid #fff;box-shadow:0 5px 0 #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.act svg{width:28px;height:28px;margin-bottom:2px}
+.act.sm{min-width:70px;min-height:70px;font-size:13px;background:#6b4423}
 .act:disabled{background:#8a7a68;opacity:.85}
 .act:active{transform:scale(.94)}
 .act.pill{min-width:0;min-height:40px;border-radius:22px;font-size:14px;padding:4px 16px;border-width:3px;background:#2b1a0ecc;opacity:1;flex-direction:row;gap:6px}.act.pill svg{width:20px;height:20px;margin:0}.act.pill small{display:none}
-.nav{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 106px);display:flex;gap:6px;z-index:5}
-.nav button{min-height:40px;border-radius:12px;background:#fff8eaee;font-weight:800;font-size:13px;padding:0 12px;box-shadow:0 2px 0 #0002}
+.nav{flex-wrap:wrap;justify-content:flex-end}
 .nav .mk{background:var(--barn);color:#fff;font-size:16px;padding:0 14px}
 .nav .rot{font-size:20px}
 .editbar{position:fixed;left:50%;top:auto;top:calc(max(8px,env(safe-area-inset-top)) + 56px);bottom:auto;transform:translateX(-50%);background:#2b1a0ef0;color:#fff;border-radius:16px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;z-index:6;font-weight:700;font-size:14px;max-width:92vw}
@@ -124,10 +123,7 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
 </style>
 <div class="joy" id="joy" aria-label="Joystick"><div class="knob" id="knob"></div></div>
 <div class="acts" id="acts"></div>
-<div class="nav">
-  <button id="view">3rd</button>
-  <button id="edit" data-en="Move">Move</button>
-</div>
+
 
 <style>
 .sheet{position:fixed;top:0;bottom:0;right:0;width:min(440px,94vw);background:#6dbb3c;z-index:20;transform:translateX(105%);transition:transform .25s;overflow-y:auto;padding:12px max(12px,env(safe-area-inset-right)) 40px 12px;box-shadow:-6px 0 0 #0002}
@@ -645,7 +641,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();dist=clampD(dist*(1+e.deltaY*
 document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rot){azT+=b.dataset.rot*Math.PI/4;beep(450)}if(b.dataset.zoom){dist=clampD(dist+b.dataset.zoom*(third()?2:6));beep(450)}
   if(b.id==='view'){S.view=third()?'top':'3rd';dist=third()?8:24;polT=third()?1.2:.95;setView();save();beep(500)}});
-const setView=()=>{$('view').textContent=third()?L('Taas','Top view'):'3rd person'};
+const setView=()=>{$('view').textContent=third()?'Top view':'3rd person'};
 const joy=$('joy'),knob=$('knob');let jx=0,jy=0,jid=null;
 const joyMove=e=>{const r=joy.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=Math.hypot(dx,dy),R=r.width/2-14;
   if(m>R){dx*=R/m;dy*=R/m}jx=dx/R;jy=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`};
