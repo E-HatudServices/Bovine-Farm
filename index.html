@@ -117,7 +117,7 @@ body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body
 .act.sm{min-width:70px;min-height:70px;font-size:13px;background:#6b4423}
 .act:disabled{background:#8a7a68;opacity:.85}
 .act:active{transform:scale(.94)}
-.act.pill{min-width:0;min-height:40px;border-radius:22px;font-size:14px;padding:4px 16px;border-width:3px;background:#2b1a0ecc;opacity:1;flex-direction:row;gap:6px}.act.pill svg{width:20px;height:20px;margin:0}.act.pill small{display:none}
+.act.pill{min-width:66px;min-height:66px;width:66px;height:66px;border-radius:50%;font-size:12px;line-height:1.05;padding:4px;border-width:3px;background:#2b1a0ecc;opacity:1;text-align:center}.act.pill svg{width:20px;height:20px}.act.pill small{display:none}
 .nav{flex-wrap:wrap;justify-content:flex-end}
 .nav .mk{background:var(--barn);color:#fff;font-size:16px;padding:0 14px}
 .nav .rot{font-size:20px}
@@ -760,7 +760,7 @@ function penActs(p){const k=KINDS[p.k];
   return[{a:1,l:L('Kuhaa','Collect'),sub:'+'+p.n+' '+pr(p.k),ic:'harvest'}];
 }
 function renderActs(){const A=actsFor(near),sig=JSON.stringify(A)+(near?near.ty+near.i:'')+!!work;if(sig===actSig)return;actSig=sig;curActs=A;
-  $('acts').innerHTML=A.map((x,j)=>`<button class="act${x.sm?' sm':''}${x.dis?' pill':''}" data-j="${j}" ${x.dis||(work&&x.run!=='stop')?'disabled':''}>${ICO[x.t||x.ic]||''}${x.l}${x.sub?`<small style="font-size:12px;font-weight:700">${x.sub}</small>`:''}${x.ec?'<small id="ecsub" style="font-size:12px;font-weight:700"></small>':''}</button>`).join('')}
+  $('acts').innerHTML=A.map((x,j)=>`<button class="act${x.sm?' sm':''}${x.dis?' pill':''}" data-j="${j}" ${x.dis||(work&&x.run!=='stop')?'disabled':''}>${ICO[x.t||x.ic]||''}${x.dis?x.l.replace(/…/g,'').split(' ').slice(0,2).join(' '):x.l}${x.sub?`<small style="font-size:12px;font-weight:700">${x.sub}</small>`:''}${x.ec?'<small id="ecsub" style="font-size:12px;font-weight:700"></small>':''}</button>`).join('')}
 const face=nr=>farmer.rotation.y=Math.atan2(nr.x-farmer.position.x,nr.z-farmer.position.z)-Math.PI/2;
 function doWork(nr,t,fn){face(nr);work=t;beep(560,.06);pending=fn;actSig='';renderActs()}
 $('acts').addEventListener('click',e=>{const b=e.target.closest('.act');if(!b)return;const x=curActs[+b.dataset.j];if(!x||x.dis)return;
