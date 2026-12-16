@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bovine Farm</title>
-<meta name="claude:search" content="Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds an Animal Card Guess mini-game where you bet coins on which animal is on a face-down card. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
+<meta name="claude:search" content="Opens on a Bovine Farm sign-in screen with email and Google accounts that save the farm to the cloud. Bovine Farm is a big 3D FarmVille-style farming game in landscape where you manually plow, plant, water, fertilize and harvest napier grass, then feed it to big, smoothly modeled realistic-looking animals like cows, carabaos, horses, bulls, goats and pigs. Shovel their manure into fertilizer, fill village orders, sell at the market and buy more animals and land. You run a straw-hatted farmer around with a joystick or WASD; near a plot or pen a big context button appears to plow, plant, water, harvest, feed, shovel, or build a new pen step by step. Fields are farmed only with Plant all and Harvest all, and fertilizer is applied automatically. Napier takes 10 minutes to grow. A Move mode lets the farmer pick up and carry whole sets of fields, pens with their animals, and buildings anywhere on your land. Plant all and Harvest all buttons send the farmer to work every field automatically, one by one. Animals are bought with E-CASH, a second currency from 100 to 20,000, earned from orders, level-ups, exchanging coins, and each animal slowly yielding 5% of its price per day, collected from its pen. Buy a 10-animal pen kit in the Market, and have the farmer upgrade each pen to 20 and then 30 animals, and walk to the market stall on the farm. Pressing Buy animals or Buy pen kit at a pen makes the farmer run to the market by himself. A Playground holds an Animal Card Guess mini-game where you bet coins on which animal is on a face-down card. A Warehouse building shows your animals, napier, fertilizer, goods and land, keeping the top bar to just coins and E-CASH. Every animal must be bought; animals bought with E-CASH are premium Golden and Royal breeds with gold collars and bells. Animals walk with moving legs, graze with their heads down, crowd the trough and lower their heads to eat, and moo, baa, oink and neigh. Play in third person behind the farmer or switch to a top view, and zoom around a sunny 3D farm, Background music and sound effects each have an on/off icon button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,58 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
+<style>
+#login{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:4vw;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));overflow:auto;
+  background:linear-gradient(#4f9fe0 0%,#9fd0f0 45%,#dcedf5 58%,#7fb85a 58.2%,#5e9a3a 100%)}
+#login::before{content:"";position:absolute;left:-10%;right:-10%;bottom:40%;height:22%;background:radial-gradient(ellipse at 20% 100%,#6fa85a 40%,transparent 41%),radial-gradient(ellipse at 70% 100%,#5f9a4c 45%,transparent 46%);pointer-events:none}
+#login.hide{display:none}
+.lg-art{position:relative;text-align:center;color:#fff;max-width:420px}
+.lg-art svg{width:min(300px,38vw);height:auto;filter:drop-shadow(0 8px 12px #0004)}
+.lg-art h1{margin:4px 0 0;font-size:clamp(40px,7vw,64px);line-height:1;color:#fff;text-shadow:0 4px 0 #c8322b,0 8px 14px #0005}
+.lg-art p{margin:8px 0 0;font-weight:700;font-size:17px;text-shadow:0 2px 4px #0006}
+.lg-card{position:relative;background:#fff8ea;border-radius:22px;padding:18px;width:min(380px,100%);box-shadow:0 14px 30px #0005;border:4px solid #ffc42e}
+.lg-tabs{display:flex;gap:6px;margin-bottom:12px}.lg-tabs button{flex:1;min-height:44px;border-radius:12px;background:#0000000f;font-weight:800;font-size:16px}.lg-tabs button.on{background:#c8322b;color:#fff}
+.lg-card label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}
+.lg-card input{width:100%;min-height:46px;border-radius:12px;border:2px solid #d9c9a3;padding:0 12px;font:16px "Baloo 2",system-ui,sans-serif;background:#fff;color:#2b1a0e}
+.lg-card input:focus{outline:3px solid #ffc42e;border-color:#c8322b}
+.lg-go{width:100%;min-height:50px;border-radius:14px;background:#c8322b;color:#fff;font-weight:800;font-size:18px;margin-top:14px}
+.lg-g{width:100%;min-height:48px;border-radius:14px;background:#fff;border:2px solid #d9c9a3!important;font-weight:800;font-size:16px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.lg-or{display:flex;align-items:center;gap:8px;color:#8a7a5a;font-size:13px;margin-top:12px}.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:#d9c9a3}
+.lg-link{background:none;color:#3b6ea5;font-weight:700;text-decoration:underline;min-height:40px;font-size:14px}
+.lg-err{min-height:20px;color:#c8322b;font-weight:700;font-size:14px;margin:8px 0 0}.lg-ok{color:#1b8f6a}
+.lg-off{background:none;color:#6b5a3a;font-size:14px;text-decoration:underline;min-height:40px;display:block;margin:6px auto 0}
+@media (max-width:700px){#login{flex-direction:column;justify-content:flex-start;padding-top:24px}.lg-art svg{width:180px}}
+@media (orientation:landscape) and (max-height:500px){.lg-art svg{width:160px}.lg-art h1{font-size:40px}.lg-card{padding:12px}.lg-card label{margin:4px 0 2px}.lg-go{margin-top:8px}}
+</style>
+<div id="login">
+  <div class="lg-art">
+    <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="70" ry="8" fill="#0003"/><g transform="translate(18 26)">
+      <rect x="22" y="78" width="12" height="34" rx="5" fill="#f2eee6"/><rect x="40" y="80" width="12" height="32" rx="5" fill="#e6e0d4"/><rect x="96" y="80" width="12" height="32" rx="5" fill="#e6e0d4"/><rect x="112" y="78" width="12" height="34" rx="5" fill="#f2eee6"/>
+      <rect x="20" y="108" width="16" height="8" rx="3" fill="#2b221c"/><rect x="110" y="108" width="16" height="8" rx="3" fill="#2b221c"/>
+      <ellipse cx="72" cy="66" rx="60" ry="32" fill="#f2eee6"/><path d="M40 50q14-12 28 2q-6 18-26 10z" fill="#1d1712"/><path d="M84 70q16-8 24 6q-10 12-24 4z" fill="#1d1712"/><circle cx="100" cy="46" r="7" fill="#1d1712"/>
+      <ellipse cx="54" cy="96" rx="12" ry="7" fill="#e9a3ae"/><path d="M12 62q-12 16-6 34" stroke="#f2eee6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="7" cy="98" r="5" fill="#1d1712"/>
+      <g transform="translate(140 40)"><path d="M-8-22q-10-10-4-18M14-22q10-10 4-18" stroke="#e8dcb8" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="2" cy="-6" rx="9" ry="5" fill="#f2eee6" transform="rotate(-30 -14 -14)"/><ellipse cx="3" cy="0" rx="22" ry="25" fill="#f2eee6"/><path d="M-6-18q10-6 16 4q-8 8-16-4z" fill="#1d1712"/>
+      <ellipse cx="4" cy="18" rx="17" ry="12" fill="#e9a3ae"/><circle cx="-3" cy="18" r="2.6" fill="#7a3a44"/><circle cx="11" cy="18" r="2.6" fill="#7a3a44"/>
+      <circle cx="-7" cy="-2" r="4" fill="#fff"/><circle cx="14" cy="-2" r="4" fill="#fff"/><circle cx="-6" cy="-1" r="2.4" fill="#111"/><circle cx="15" cy="-1" r="2.4" fill="#111"/>
+      <path d="M-10 8h28" stroke="#ffc42e" stroke-width="0"/></g>
+      <path d="M118 66q14 6 30-2" stroke="#ffc42e" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="133" cy="76" r="6" fill="#e0a800"/></g></svg>
+    <h1>Bovine Farm</h1>
+    <p>Raise your herd. Grow your napier. Build your farm.</p>
+  </div>
+  <form class="lg-card" id="lgForm" novalidate>
+    <div class="lg-tabs"><button type="button" data-m="in" class="on">Sign in</button><button type="button" data-m="up">Create account</button></div>
+    <div id="lgNameRow" hidden><label for="lgName">Farmer name</label><input id="lgName" autocomplete="nickname" maxlength="24" placeholder="e.g. Juan"></div>
+    <label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
+    <label for="lgPass">Password</label><input id="lgPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    <button class="lg-go" id="lgGo" type="submit">Sign in</button>
+    <div class="lg-or">or</div>
+    <button class="lg-g" id="lgGoogle" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+    <button class="lg-link" id="lgForgot" type="button">Forgot password?</button>
+    <p class="lg-err" id="lgErr" role="alert"></p>
+    <button class="lg-off" id="lgOffline" type="button" hidden>Play without an account (this phone only)</button>
+  </form>
+</div>
 <style>
 .top{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:5}
 .top>*{pointer-events:auto}
@@ -41,7 +93,7 @@ body.compact .brand .chip:nth-of-type(n+3),body.compact h1,body.compact .xp,body
   <div class="right">
     <span class="chip" id="lvl">Level 1</span>
     <div class="xp"><b id="xp" style="width:0"></b></div>
-    <div class="row"><button class="mini ico" id="mus" aria-label="Music"></button><button class="mini ico" id="snd" aria-label="Sound effects"></button><button class="mini ico" id="fs" aria-label="Full screen"></button></div>
+    <div class="row"><button class="mini" id="logout" hidden>Log out</button><button class="mini ico" id="mus" aria-label="Music"></button><button class="mini ico" id="snd" aria-label="Sound effects"></button><button class="mini ico" id="fs" aria-label="Full screen"></button></div>
   </div>
 </div>
 
@@ -164,10 +216,10 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-{
+window.startGame=function(){
 const $=id=>document.getElementById(id);
 const now=()=>Date.now();
-const KEY='bovine-farm-v2';
+const KEY='bovine-farm-v2'+(window.BF_UID?':'+window.BF_UID:'');
 if(!window.THREE){$('load').textContent='3D failed to load. Refresh the page.';throw new Error('no three')}
 $('load').remove();
 
@@ -203,7 +255,7 @@ if(!S.starter){S.starter=1;while(S.plots.length<12)S.plots.push({s:0});S.plots.s
 if(!S.noFree){S.noFree=1;S.pn.forEach(p=>{if(p.free){p.n=Math.max(0,p.n-p.free);p.free=0;if(!p.n){p.k=null;p.st='hungry';p.dung=0;p.acc=0}}})}
 if(!S.testGift){S.testGift=1;S.coins+=10000;S.ecash+=50000;S.napier+=500;S.fert+=50}
 const fm=n=>n.toLocaleString('en-US');
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}if(window.cloudSave)window.cloudSave(j)};
 S.lang='en';const L=(c,e)=>e;
 const kn=k=>L(KINDS[k].name,KINDS[k].en),pr=k=>L(KINDS[k].prod,KINDS[k].pe),szn=i=>L(SZ[i].c,SZ[i].e);
 const level=()=>Math.floor(Math.sqrt(S.xp/150))+1;
@@ -903,8 +955,52 @@ function frame(t){
 fixPos();buildLand();syncPlots();syncPens();applyLang();target.copy(farmer.position);requestAnimationFrame(frame);
 setTimeout(()=>toast(L('Gamita ang joystick sa wala aron modagan. Duol sa uma o kural, dayon pindota ang button sa tuo.','Use the joystick on the left to run. Walk up to a field or pen, then press the button on the right.')),600);
 setInterval(()=>{hud(false);save()},1000);
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),err=(m,ok)=>{$('lgErr').textContent=m;$('lgErr').classList.toggle('lg-ok',!!ok)};
+let started=false,mode='in';
+function begin(){if(started)return;started=true;$('login').classList.add('hide');window.startGame()}
+const offline=()=>{$('lgOffline').hidden=false};
+$('lgOffline').onclick=()=>{window.BF_UID='';begin()};
+document.querySelector('.lg-tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll('.lg-tabs button').forEach(x=>x.classList.toggle('on',x===b));$('lgNameRow').hidden=mode!=='up';
+  $('lgGo').textContent=mode==='up'?'Create account':'Sign in';$('lgPass').autocomplete=mode==='up'?'new-password':'current-password';$('lgForgot').hidden=mode==='up';err('')};
+const cfg=window.FIREBASE_CONFIG;
+if(!window.firebase||!cfg||!cfg.apiKey||/PASTE/.test(cfg.apiKey)){err('Online accounts are not set up yet.');offline();
+  ['lgGo','lgGoogle','lgForgot'].forEach(i=>$(i).disabled=true)}
+else{
+  firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore();
+  const MSG={'auth/invalid-email':'That email address looks wrong.','auth/user-not-found':'No account with that email. Tap Create account.','auth/wrong-password':'Wrong password. Try again.',
+    'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'That email already has an account. Tap Sign in.','auth/weak-password':'Use at least 6 characters for your password.',
+    'auth/too-many-requests':'Too many tries. Wait a moment and try again.','auth/network-request-failed':'No internet connection.','auth/popup-closed-by-user':'Google sign-in was closed.'};
+  const fail=e=>{err(MSG[e.code]||e.message||'Something went wrong.');$('lgGo').disabled=false};
+  $('lgForm').onsubmit=async e=>{e.preventDefault();const em=$('lgEmail').value.trim(),pw=$('lgPass').value;
+    if(!em||!pw)return err('Enter your email and password.');$('lgGo').disabled=true;err(mode==='up'?'Creating your farm…':'Signing in…',1);
+    try{if(mode==='up'){const nm=$('lgName').value.trim();if(!nm){$('lgGo').disabled=false;return err('Enter a farmer name.')}
+        const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:nm})}
+      else await auth.signInWithEmailAndPassword(em,pw)}catch(x){fail(x)}};
+  $('lgGoogle').onclick=async()=>{const pr=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(pr)}catch(x){if(x.code==='auth/popup-blocked'||x.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(pr);else fail(x)}};
+  $('lgForgot').onclick=async()=>{const em=$('lgEmail').value.trim();if(!em)return err('Type your email first, then tap Forgot password.');
+    try{await auth.sendPasswordResetEmail(em);err('Password reset email sent. Check your inbox.',1)}catch(x){fail(x)}};
+  let tm=null,pend=null,uid=null;
+  const flush=()=>{if(!pend||!uid)return;const j=pend;pend=null;clearTimeout(tm);tm=null;
+    db.collection('farms').doc(uid).set({save:j,name:(auth.currentUser&&auth.currentUser.displayName)||'',updated:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{pend=pend||j})};
+  window.cloudSave=j=>{pend=j;if(!tm)tm=setTimeout(flush,8000)};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
+  $('logout').onclick=async()=>{flush();await new Promise(r=>setTimeout(r,600));await auth.signOut();location.reload()};
+  auth.onAuthStateChanged(async u=>{if(!u||started)return;uid=u.uid;err('Loading your farm…',1);const key='bovine-farm-v2:'+u.uid;
+    try{const d=await db.collection('farms').doc(u.uid).get();
+      if(d.exists&&d.data().save)localStorage.setItem(key,d.data().save);
+      else{const g=localStorage.getItem(key)||localStorage.getItem('bovine-farm-v2');if(g){localStorage.setItem(key,g);pend=g;flush()}}}catch(x){}
+    window.BF_UID=u.uid;$('logout').hidden=false;begin()});
 }
-
+}
 </script>
 </body>
 </html>
