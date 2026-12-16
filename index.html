@@ -172,6 +172,7 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pr div{border-radius:10px;padding:4px 8px;background:#f4ead2}.pr small{display:block;font-size:12px;opacity:.75;font-weight:700}.pr b{font-size:18px}
 .pr .inc{background:#d8f2df;color:#14653f}.meta{font-size:13px;opacity:.8;margin:0}
 .acard .btns{display:flex;gap:6px}.acard button{flex:1;min-height:44px;border-radius:10px;background:#1b8f6a;color:#fff;font-weight:800}.acard button:disabled{background:#0002;color:#2b1a0e88}
+.fc{border-color:#e6d8b8}.fc .fh{display:flex;align-items:center;gap:8px}.fc .fi{width:40px;height:40px;border-radius:12px;background:#2f6b25;display:grid;place-items:center;flex:none}.fc .fi svg{width:26px;height:26px}.fc h4{color:var(--ink)}.fc .btns{flex-wrap:wrap}.fc.test{border:3px dashed #c8322b}.fc.test .btns button{flex:1 1 40%;background:#c8322b}
 .list.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
 .pg{position:fixed;inset:0;z-index:25;background:radial-gradient(circle at 50% 30%,#3b6ea5,#1d3557);display:none;overflow:auto;padding:10px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left));color:#fff}
 .pg.on{display:block}.pgin{max-width:980px;margin:auto}.pg header{display:flex;align-items:center;gap:10px}.pg h2{flex:1;margin:0;font-size:26px}.pgl{margin:4px 0 10px;opacity:.9;font-size:15px}
@@ -208,11 +209,9 @@ body.editing .editbar{display:flex}body.editing #edit{background:var(--gold)}
 </aside>
 <aside class="sheet mkt" id="sheet" aria-label="Market">
   <header><h2>Market</h2><span class="bal"><span class="chip cc"><svg class="cur" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="cg2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffcc33"/><stop offset="1" stop-color="#c98a00"/></radialGradient></defs><circle cx="16" cy="17" r="13" fill="#a86b00"/><circle cx="16" cy="15" r="13" fill="url(#cg2)"/><circle cx="16" cy="15" r="9.5" fill="none" stroke="#b07800" stroke-width="1.6"/><path d="M16 9.2l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#b97f00"/><path d="M9 9a9 9 0 0 1 6-3.5" stroke="#fffbe0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/></svg><span id="mCoins">0</span></span><span class="chip ec"><svg class="cur" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="eg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0c4"/><stop offset=".5" stop-color="#19b984"/><stop offset="1" stop-color="#0b6f4e"/></linearGradient></defs><path d="M16 2l12 8-4.6 18H8.6L4 10z" fill="#085a40" transform="translate(0 1.5)"/><path d="M16 2l12 8-4.6 18H8.6L4 10z" fill="url(#eg2)" stroke="#ffd75e" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 10h24M16 2l-4 8 4 18 4-18z" fill="none" stroke="#c9ffe9" stroke-width=".9" opacity=".7"/><path d="M12.5 12h7M12.5 16h5.5M12.5 20h7M12.5 12v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span id="mEc">0</span></span></span><button class="x" id="closeMk" aria-label="Close">&times;</button></header>
-  <nav class="mtabs"><button data-tab="buy" class="on">Animals</button><button data-tab="sell">Sell</button><button data-tab="orders">Orders</button><button data-tab="land">Farm</button></nav>
+  <nav class="mtabs"><button data-tab="buy" class="on">Animals</button><button data-tab="land">Farm</button></nav>
   <section class="pane on" data-pane="buy"><p class="lead">Buy premium animals with E-CASH. Buy one at a time. Each one earns 5% of its price in E-CASH every day.</p><div class="agrid" id="buy"></div></section>
-  <section class="pane" data-pane="sell"><div class="list two" id="sell"></div></section>
-  <section class="pane" data-pane="orders"><div class="list two" id="orders"></div></section>
-  <section class="pane" data-pane="land"><div class="list two" id="land"></div><button class="reset" id="reset">Start over (reset farm)</button></section>
+  <section class="pane" data-pane="land"><p class="lead">Grow your farm: land, pens, napier and supplies.</p><div class="agrid" id="land"></div><button class="reset" id="reset">Start over (reset farm)</button></section>
 </aside>
 
 <style>
@@ -826,7 +825,7 @@ function penActs(p){const k=KINDS[p.k];
   if(p.dung)return[{a:1,l:L('Pala','Shovel'),sub:p.dung+L(' ka hugaw',' piles'),ic:'fert'}];
   if(p.st==='hungry')return[{a:1,l:L('Pakan-a','Feed')+' '+p.n,sub:k.feed*p.n+' napier',ic:'plant'}];
   if(p.st==='eating')return[{l:L('Nagkaon…','Eating…'),dis:1}];
-  return[{a:1,l:L('Kuhaa','Collect'),sub:'+'+p.n+' '+pr(p.k),ic:'harvest'}];
+  return[{a:1,l:L('Kuhaa','Collect'),sub:'+'+fm(p.n*k.price)+' coins',ic:'harvest'}];
 }
 function renderActs(){const A=actsFor(near),sig=JSON.stringify(A)+(near?near.ty+near.i:'')+!!work;if(sig===actSig)return;actSig=sig;curActs=A;
   $('acts').innerHTML=A.map((x,j)=>`<button class="act${x.sm?' sm':''}${x.dis?' pill':''}" data-j="${j}" ${x.dis||(work&&x.run!=='stop')?'disabled':''}>${ICO[x.t||x.ic]||''}${x.dis?x.l.replace(/…/g,'').split(' ').slice(0,2).join(' '):x.l}${x.sub?`<small style="font-size:12px;font-weight:700">${x.sub}</small>`:''}${x.ec?'<small id="ecsub" style="font-size:12px;font-weight:700"></small>':''}</button>`).join('')}
@@ -868,7 +867,7 @@ function penAction(i,x,y){
   if(p.dung){S.fert+=p.dung;popXY(x,y,'+'+p.dung+L(' abono',' fertilizer'),'#ffe0a3');gainXp(p.dung);p.dung=0}
   else if(p.st==='hungry'){const need=k.feed*p.n;if(S.napier<need)return toast(L('Kulang ang napier: kinahanglan '+need+'. Gabas sa uma o palit sa Merkado.','Not enough napier: need '+need+'. Harvest fields or buy some at the Market.'));
     S.napier-=need;p.st='eating';p.t=now();animalSound(p.k,.4);popXY(x,y,'-'+need+' napier','#c8f5a0');gainXp(2)}
-  else if(p.st==='ready'){animalSound(p.k,.35);S.goods[p.k]=(S.goods[p.k]||0)+p.n;p.st='hungry';p.dung=Math.max(1,Math.ceil(p.n/3));popXY(x,y,'+'+p.n+' '+pr(p.k),'#fff');gainXp(Math.ceil(k.xp*Math.sqrt(p.n)))}
+  else if(p.st==='ready'){animalSound(p.k,.35);const earn=p.n*k.price;S.coins+=earn;p.st='hungry';p.dung=Math.max(1,Math.ceil(p.n/3));popXY(x,y,'+'+fm(earn)+' coins','#ffc42e');gainXp(Math.ceil(k.xp*Math.sqrt(p.n)))}
 }
 
 // ---------- HUD ----------
@@ -893,9 +892,9 @@ function buyLand(){const c=haCost();if(S.ha>=MAXHA)return toast(L('Max na ang yu
   S.coins-=c;S.ha++;while(S.plots.length<maxPlots())S.plots.push({s:0});fixPos();buildLand();save();hud();jingle();toast(L('Nakapalit ka og 1 ektarya! '+S.ha+' ektarya na ang farm.','You bought 1 hectare! Your farm is now '+S.ha+' hectares.'))}
 function renderMarket(){
   const lv=level();$('mCoins').textContent=fm(S.coins);$('mEc').textContent=fm(S.ecash);
-  $('orders').innerHTML=S.orders.map((o,i)=>{const have=S.goods[o.k]||0;
+  if($('orders'))$('orders').innerHTML=S.orders.map((o,i)=>{const have=S.goods[o.k]||0;
     return `<div class="card">${img(o.k)}<div><h4>${o.who}</h4><p>${L(`Gusto og ${o.n} ka ${pr(o.k)} (naa kay ${have}) · +${o.reward} sinsilyo, +${o.ec||0} E-CASH`,`Wants ${o.n} × ${pr(o.k)} (you have ${have}) · +${o.reward} coins, +${o.ec||0} E-CASH`)}</p><button data-order="${i}" ${have<o.n?'disabled':''}>${L('Ihatod','Deliver')}</button><button class="g" data-skip="${i}">${L('Laktawan','Skip')}</button></div></div>`}).join('');
-  $('sell').innerHTML=Object.entries(KINDS).filter(([id,k])=>k.lvl<=lv||S.goods[id]).map(([id,k])=>{const n=S.goods[id]||0;
+  if($('sell'))$('sell').innerHTML=Object.entries(KINDS).filter(([id,k])=>k.lvl<=lv||S.goods[id]).map(([id,k])=>{const n=S.goods[id]||0;
     return `<div class="card">${img(id)}<div><h4>${pr(id)}</h4><p>${L(`${n} sa bodega · ${k.price} matag usa`,`${n} in storage · ${k.price} each`)}</p><button data-sell="${id}" ${n?'':'disabled'}>${L('Ibaligya','Sell all')} (+${n*k.price})</button></div></div>`}).join('');
   $('buy').innerHTML=Object.entries(KINDS).map(([id,k])=>{const sp=space(id),lock=lv<k.lvl;
     const why=lock?'Unlocks at Level '+k.lvl:!sp?'No room — build a pen':'';
@@ -903,13 +902,22 @@ function renderMarket(){
       <div class="pr"><div><small>Price</small><b>${fm(k.cost)}</b> E-CASH</div><div class="inc"><small>Income</small><b>+${fm(k.cost/20)}</b> /day</div></div>
       <p class="meta">Eats ${k.feed} napier · makes ${pr(id)} (${k.price} coins) every ${k.time}s · room: ${sp}</p>
       <div class="btns">${why?`<button disabled>${why}</button>`:`<button data-buy="${id}" data-n="1" ${S.ecash<k.cost?'disabled':''}>Buy · ${fm(k.cost)} E-CASH</button>`}</div></div>`}).join('');
-  const lc=10+S.plots.length*5,hc=haCost(),full=S.pn.length>=maxPens();
-  $('land').innerHTML=`<div class="card"><div><h4>${L('Yuta: '+S.ha+' ektarya','Land: '+S.ha+' hectare'+(S.ha>1?'s':''))}</h4><p>Each hectare fits 2 napier sets (12 fields each) and ${PENS_HA} pen spots. It appears right next to your farm.</p><button data-ha ${S.ha>=MAXHA||S.coins<hc?'disabled':''}>${S.ha>=MAXHA?'Max: 2 hectares':L('Palit 1 ektarya · ','Buy 1 hectare · ')+hc}</button></div></div>`+
-  [SZ[0]].map((z,i)=>`<div class="card"><div><h4>Pen kit (10 animals)</h4><p>Your farmer builds it: posts, rails, finish. Upgrade it later at the pen: 10 → 20 → 30 animals.</p><button data-kit="${i}" ${S.kit!=null||full||S.coins<z.cost?'disabled':''}>${S.kit===i?L('Gipalit na — tukora','Bought — go build it'):S.kit!=null?L('Tukora una ang kit','Build your kit first'):full?L('Puno — palit yuta','Full — buy land'):L('Palit · ','Buy · ')+z.cost}</button></div></div>`).join('')+
-  (S.plots.length+SET_N<=maxPlots()?`<div class="card"><div><h4>Napier set (12 fields)</h4><p>${Math.floor(S.plots.length/SET_N)} / ${maxPlots()/SET_N} sets on your land · comes ready to plow</p><button data-land ${S.coins<SET_COST?'disabled':''}>Buy · ${fm(SET_COST)}</button></div></div>`:`<div class="card"><div><h4>Napier sets</h4><p>Your land is full: 2 sets per hectare. Buy more land for more sets.</p></div></div>`)+
-  `<div class="card"><div><h4>${L('Ilis sa kwarta','Exchange')}</h4><p>${L('1,000 sinsilyo → 100 E-CASH','1,000 coins → 100 E-CASH')}</p><button data-xch="1" ${S.coins<1000?'disabled':''}>${L('Ilisi','Exchange')}</button><button data-xch="10" ${S.coins<10000?'disabled':''}>×10</button></div></div>`+
-  `<div class="card"><div><h4>${L('Napier gikan sa silingan','Napier from the neighbor')}</h4><p>${L('10 ka napier','10 napier')}</p><button data-napier ${S.coins<70?'disabled':''}>${L('Palit · ','Buy · ')}70</button></div></div>`+
-  `<div class="card" style="outline:3px dashed #c8322b"><div><h4>${L('Pang-test','For testing')}</h4><p>${L('Libre nga dugang para sulayan ang game.','Free extras to try out the game.')}</p><button data-cheat="ecash">+50,000 E-CASH</button><button data-cheat="coins">+10,000 ${L('sinsilyo','coins')}</button><button data-cheat="napier">+500 napier</button><button data-cheat="fert">+50 ${L('abono','fertilizer')}</button><button data-cheat="xp">+5 Level</button></div></div>`;
+  const hc=haCost(),full=S.pn.length>=maxPens(),sets=Math.floor(S.plots.length/SET_N);
+  const card=(t,ic,d,stats,btns,cls='')=>`<div class="acard fc ${cls}"><div class="fh"><span class="fi">${ic}</span><h4>${t}</h4></div><p class="meta">${d}</p>${stats?`<div class="pr">${stats}</div>`:''}<div class="btns">${btns}</div></div>`;
+  const st=(a,b,inc)=>`<div${inc?' class="inc"':''}><small>${a}</small><b>${b}</b></div>`;
+  $('land').innerHTML=
+   card('Land',ICO.harvest,'Each hectare fits 2 napier sets and '+PENS_HA+' pen spots, right next to your farm.',st('You own',S.ha+' / '+MAXHA+' ha')+st('Price',S.ha>=MAXHA?'—':fm(hc)+' coins'),
+     `<button data-ha ${S.ha>=MAXHA||S.coins<hc?'disabled':''}>${S.ha>=MAXHA?'Max: 2 hectares':'Buy 1 hectare'}</button>`)+
+   card('Pen kit',ICO.build,'Holds 10 animals. Your farmer builds it, then you can upgrade it to 20 and 30 at the pen.',st('Pens',S.pn.length+' / '+maxPens())+st('Price',fm(SZ[0].cost)+' coins'),
+     `<button data-kit="0" ${S.kit!=null||full||S.coins<SZ[0].cost?'disabled':''}>${S.kit!=null?'Kit bought — go build it':full?'Full — buy land':'Buy pen kit'}</button>`)+
+   card('Napier set',ICO.plant,'12 fields, ready to plow. Walk over and press Plant all.',st('Sets',sets+' / '+maxPlots()/SET_N)+st('Price',fm(SET_COST)+' coins'),
+     S.plots.length+SET_N<=maxPlots()?`<button data-land ${S.coins<SET_COST?'disabled':''}>Buy napier set</button>`:'<button disabled>Land full — buy land</button>')+
+   card('Napier bundle',ICO.plant,'Short on feed? Get napier from the neighbor.',st('You have',fm(S.napier))+st('Price','70 coins for 10'),
+     `<button data-napier ${S.coins<70?'disabled':''}>Buy 10 napier</button>`)+
+   card('Exchange',ICO.harvest,'Turn coins into E-CASH. Also in your Wallet.',st('Rate','1,000 → 100',1)+st('Coins',fm(S.coins)),
+     `<button data-xch="1" ${S.coins<1000?'disabled':''}>Exchange 1,000</button><button data-xch="10" ${S.coins<10000?'disabled':''}>×10</button>`)+
+   card('For testing',ICO.fert,'Free extras while testing the game.','',
+     `<button data-cheat="ecash">+50,000 E-CASH</button><button data-cheat="coins">+10,000 coins</button><button data-cheat="napier">+500 napier</button><button data-cheat="fert">+50 fert.</button><button data-cheat="xp">+5 Level</button>`,'test');
 }
 const openMk=()=>{renderMarket();$('sheet').classList.add('on');beep(600)};
 document.querySelector('.mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x===b));
@@ -921,9 +929,8 @@ function renderWh(){const herd=S.pn.reduce((a,p)=>a+p.n,0),goods=Object.values(S
     return (pd?`<div class="row2">${img(k)}<div><h4 style="margin:0;color:#b8860b">★ ${PREM[k]}</h4><span style="font-size:13px">${ps.length} pen${ps.length>1?'s':''} · ${fm(Math.round(KINDS[k].cost*pd/20))} E-CASH/day</span></div><b>${pd}</b></div>`:'')+
       (fr?`<div class="row2"><div style="width:64px;height:48px;border-radius:8px;background:#fbfbf7;border:2px solid #0002"></div><div><h4 style="margin:0">Free ${KINDS[k].en}</h4><span style="font-size:13px">starter animal · no E-CASH</span></div><b>${fr}</b></div>`:'')}).join('');
   const gd=Object.keys(KINDS).filter(k=>S.goods[k]).map(k=>`<div class="row2">${img(k)}<div><h4 style="margin:0">${KINDS[k].pe}</h4><span style="font-size:13px">sell at the Market · ${KINDS[k].price} each</span></div><b>${S.goods[k]}</b></div>`).join('');
-  $('whBody').innerHTML=`<h3 class="sec">Supplies</h3><div class="stats">${st(S.napier,'napier')}${st(S.fert,'fertilizer')}${st(goods,'goods to sell')}</div>
+  $('whBody').innerHTML=`<h3 class="sec">Supplies</h3><div class="stats">${st(S.napier,'napier')}${st(S.fert,'fertilizer')}</div>
   <h3 class="sec">Animals · ${fm(herd)} / ${fm(cap)} spaces</h3>${kinds||'<p style="color:#fff">No animals yet.</p>'}
-  <h3 class="sec">Goods</h3>${gd||'<p style="color:#fff">Nothing stored. Collect from your pens.</p>'}
   <h3 class="sec">Land</h3><div class="stats">${st(S.ha,'hectare'+(S.ha>1?'s':''))}${st(sets,'napier sets')}${st(S.plots.length,'fields')}${st(S.pn.length,'pens')}</div>`}
 const openWh=()=>{renderWh();$('wh').classList.add('on');beep(600)};
 let pgSel='cow',pgBet=10,pgBusy=false;const PGB=[10,50,100,500];
